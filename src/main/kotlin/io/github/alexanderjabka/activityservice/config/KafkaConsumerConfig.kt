@@ -10,7 +10,7 @@ import org.springframework.kafka.annotation.EnableKafka
 import org.springframework.kafka.config.ConcurrentKafkaListenerContainerFactory
 import org.springframework.kafka.core.ConsumerFactory
 import org.springframework.kafka.core.DefaultKafkaConsumerFactory
-import org.springframework.kafka.support.serializer.JsonDeserializer
+import org.springframework.kafka.support.serializer.JacksonJsonSerde
 
 @EnableKafka
 @Configuration
@@ -26,19 +26,15 @@ class KafkaConsumerConfig(
         val props = mapOf(
             ConsumerConfig.BOOTSTRAP_SERVERS_CONFIG to bootstrapServers,
             ConsumerConfig.GROUP_ID_CONFIG to groupId,
-            ConsumerConfig.KEY_DESERIALIZER_CLASS_CONFIG to StringDeserializer::class.java,
-            ConsumerConfig.VALUE_DESERIALIZER_CLASS_CONFIG to JsonDeserializer::class.java
+            ConsumerConfig.KEY_DESERIALIZER_CLASS_CONFIG to StringDeserializer::class.java
         )
 
-        val jsonDeserializer = JsonDeserializer(UserActivityPayload::class.java).apply {
-            addTrustedPackages("*")
-            setUseTypeMapperForKey(false)
-        }
+        val jsonSerde = JacksonJsonSerde(UserActivityPayload::class.java)
 
         return DefaultKafkaConsumerFactory(
             props,
             StringDeserializer(),
-            jsonDeserializer
+            jsonSerde.deserializer()
         )
     }
 

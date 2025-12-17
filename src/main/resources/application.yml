@@ -1,28 +1,27 @@
 spring:
   application:
     name: activity-service
+
   kafka:
-    bootstrap-servers: ${SPRING_KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    bootstrap-servers: ${SPRING_KAFKA_BOOTSTRAP_SERVERS}
+
     consumer:
-      group-id: ${SPRING_KAFKA_CONSUMER_GROUP_ID:activity-service-consumer}
-      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
-      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
-      properties:
-        spring.json.trusted.packages: "*"
-        spring.json.value.default.type: io.github.alexanderjabka.activityservice.dto.UserActivityPayload
-        spring.json.use.type.headers: false
+      group-id: ${SPRING_KAFKA_CONSUMER_GROUP_ID}
       auto-offset-reset: latest
+
     listener:
       ack-mode: record
       missing-topics-fatal: false
       concurrency: 1
+
   main:
     banner-mode: console
+
   mongodb:
-    uri: ${SPRING_DATA_MONGODB_URI:mongodb://activity-mongo:27017/activity_db}
+    uri: ${SPRING_DATA_MONGODB_URI}
 
 server:
-  port: ${SERVER_PORT:8085}
+  port: ${SERVER_PORT}
 
 management:
   endpoints:
@@ -36,6 +35,6 @@ management:
 
 eureka:
   client:
-    enabled: ${EUREKA_CLIENT_ENABLED:false}
+    enabled: ${EUREKA_CLIENT_ENABLED}
     service-url:
-      defaultZone: ${EUREKA_CLIENT_SERVICE_URL_DEFAULTZONE:http://localhost:8761/eureka}
+      defaultZone: ${EUREKA_CLIENT_SERVICE_URL_DEFAULTZONE}
