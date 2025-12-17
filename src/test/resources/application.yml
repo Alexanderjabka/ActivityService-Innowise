@@ -1,0 +1,14 @@
+spring:
+  data:
+    mongodb:
+      database: activity_test
+  mongodb:
+    embedded:
+      version: 4.12.2
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: test-activity-consumer
+    listener:
+      auto-startup: false
+

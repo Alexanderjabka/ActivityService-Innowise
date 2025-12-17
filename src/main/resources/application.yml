@@ -1,1 +1,40 @@
-spring.application.name=ActivityService
+spring:
+  application:
+    name: activity-service
+
+  kafka:
+    bootstrap-servers: ${SPRING_KAFKA_BOOTSTRAP_SERVERS}
+
+    consumer:
+      group-id: ${SPRING_KAFKA_CONSUMER_GROUP_ID}
+      auto-offset-reset: latest
+
+    listener:
+      ack-mode: record
+      missing-topics-fatal: false
+      concurrency: 1
+
+  main:
+    banner-mode: console
+
+  mongodb:
+    uri: ${SPRING_DATA_MONGODB_URI}
+
+server:
+  port: ${SERVER_PORT}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+eureka:
+  client:
+    enabled: ${EUREKA_CLIENT_ENABLED}
+    service-url:
+      defaultZone: ${EUREKA_CLIENT_SERVICE_URL_DEFAULTZONE}
